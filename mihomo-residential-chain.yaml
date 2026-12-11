@@ -54,7 +54,9 @@ proxy-groups:
       - 🇸🇬 新加坡中转
       - 🇺🇸 美国中转
       - 🇹🇼 台湾中转
+      - 🇰🇷 韩国中转
       - 🇪🇺 欧洲中转
+      - 🌍 其他地区
 
   # 1. 前置中转（专供「🔗 前置中转-家宽落地」作中转跳板；排除家宽/住宅与落地副本防环路）
   - name: 🔗 前置中转
@@ -89,7 +91,9 @@ proxy-groups:
       - 🇯🇵 日本中转
       - 🇸🇬 新加坡中转
       - 🇹🇼 台湾中转
+      - 🇰🇷 韩国中转
       - 🇪🇺 欧洲中转
+      - 🌍 其他地区
 
   - name: 🔍 Google 服务
     type: select
@@ -105,7 +109,9 @@ proxy-groups:
       - 🇸🇬 新加坡中转
       - 🇺🇸 美国中转
       - 🇹🇼 台湾中转
+      - 🇰🇷 韩国中转
       - 🇪🇺 欧洲中转
+      - 🌍 其他地区
 
   - name: 📹 油管视频
     type: select
@@ -119,7 +125,9 @@ proxy-groups:
       - 🇯🇵 日本中转
       - 🇺🇸 美国中转
       - 🇹🇼 台湾中转
+      - 🇰🇷 韩国中转
       - 🇪🇺 欧洲中转
+      - 🌍 其他地区
       - 🔗 前置中转-家宽落地
       - 🏠 直连家宽
 
@@ -135,7 +143,9 @@ proxy-groups:
       - 🇸🇬 新加坡中转
       - 🇺🇸 美国中转
       - 🇹🇼 台湾中转
+      - 🇰🇷 韩国中转
       - 🇪🇺 欧洲中转
+      - 🌍 其他地区
       - 🔗 前置中转-家宽落地
       - 🏠 直连家宽
 
@@ -151,7 +161,9 @@ proxy-groups:
       - 🇸🇬 新加坡中转
       - 🇺🇸 美国中转
       - 🇹🇼 台湾中转
+      - 🇰🇷 韩国中转
       - 🇪🇺 欧洲中转
+      - 🌍 其他地区
       - 🔗 前置中转-家宽落地
 
   - name: 🍎 苹果服务
@@ -167,7 +179,9 @@ proxy-groups:
       - 🇯🇵 日本中转
       - 🇸🇬 新加坡中转
       - 🇹🇼 台湾中转
+      - 🇰🇷 韩国中转
       - 🇪🇺 欧洲中转
+      - 🌍 其他地区
 
   - name: 📲 电报消息
     type: select
@@ -181,7 +195,9 @@ proxy-groups:
       - 🇯🇵 日本中转
       - 🇺🇸 美国中转
       - 🇹🇼 台湾中转
+      - 🇰🇷 韩国中转
       - 🇪🇺 欧洲中转
+      - 🌍 其他地区
       - 🔗 前置中转-家宽落地
 
   - name: 🇨🇳 国内直连
@@ -208,7 +224,9 @@ proxy-groups:
       - 🇸🇬 新加坡中转
       - 🇺🇸 美国中转
       - 🇹🇼 台湾中转
+      - 🇰🇷 韩国中转
       - 🇪🇺 欧洲中转
+      - 🌍 其他地区
 
   # 国外 DNS 解析出口（默认走链式家宽，可选 🚀 节点选择 跟随或指定国家中转）
   - name: 🌐 DNS 出口
@@ -223,7 +241,9 @@ proxy-groups:
       - 🇸🇬 新加坡中转
       - 🇺🇸 美国中转
       - 🇹🇼 台湾中转
+      - 🇰🇷 韩国中转
       - 🇪🇺 欧洲中转
+      - 🌍 其他地区
 
   # 国家/地区纯中转分组（排除家宽/住宅与落地副本，同地区内自动测速选最快）
   - name: 🇭🇰 香港中转
@@ -271,6 +291,15 @@ proxy-groups:
     filter: '(?i)(🇹🇼|台湾|台灣|Taiwan|Taipei|\bTW\b|\bTPE\b)'
     exclude-filter: '(?i)(家宽|住宅|^🔗 落地\|)'
 
+  - name: 🇰🇷 韩国中转
+    type: url-test
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    include-all-proxies: true
+    filter: '(?i)(🇰🇷|韩国|韓國|Korea|Seoul|\bKR\b|\bKOR\b)'
+    exclude-filter: '(?i)(家宽|住宅|^🔗 落地\|)'
+
   - name: 🇪🇺 欧洲中转
     type: url-test
     url: http://www.gstatic.com/generate_204
@@ -279,6 +308,12 @@ proxy-groups:
     include-all-proxies: true
     filter: '(?i)(🇬🇧|🇩🇪|🇫🇷|🇳🇱|🇫🇮|🇪🇸|🇮🇹|英国|德国|法国|荷兰|芬兰|西班牙|意大利|Germany|United\s*Kingdom|France|Europe|\bUK\b|\bDE\b)'
     exclude-filter: '(?i)(家宽|住宅|^🔗 落地\|)'
+
+  # 兜底收纳未归入上述国家/地区的冷门节点（如土耳其、越南、菲律宾、印度等，排除家宽与落地副本）
+  - name: 🌍 其他地区
+    type: select
+    include-all-proxies: true
+    exclude-filter: '(?i)(家宽|住宅|^🔗 落地\||🇭🇰|香港|Hong\s*Kong|\bHK\b|\bHKG\b|🇯🇵|日本|Japan|Tokyo|Osaka|软银|\bJP\b|\bTYO\b|\bNRT\b|\bKIX\b|🇸🇬|狮城|新加坡|Singapore|光帆|\bSG\b|\bSGP\b|🇺🇸|美国|United\s*States|洛杉矶|硅谷|西雅图|圣何塞|纽约|波特蘭|紐華克|ShanDun|宗凯|\bUS\b|\bUSA\b|🇹🇼|台湾|台灣|Taiwan|Taipei|\bTW\b|\bTPE\b|🇰🇷|韩国|韓國|Korea|Seoul|\bKR\b|\bKOR\b|🇬🇧|🇩🇪|🇫🇷|🇳🇱|🇫🇮|🇪🇸|🇮🇹|英国|德国|法国|荷兰|芬兰|西班牙|意大利|Germany|United\s*Kingdom|France|Europe|\bUK\b|\bDE\b)'
 
   # 以下两个为 MiSub 链式代理桥接组（客户端自动隐藏，勿删）
   - name: 🔗 链式前置
