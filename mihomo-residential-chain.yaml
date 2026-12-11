@@ -31,6 +31,15 @@ sniffer:
       ports: [443, 8443]
 
 proxy-groups:
+  # 全局中转自动选择（排除家宽/住宅与落地副本，从全部中转节点中自动选最快）
+  - name: ♻️ 自动选择
+    type: url-test
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    include-all-proxies: true
+    exclude-filter: '(?i)(家宽|住宅|^🔗 落地\|)'
+
   # 总入口：第一行 DIRECT / REJECT / 前置中转-家宽落地，下面接直连家宽与地区中转
   - name: 🚀 节点选择
     type: select
@@ -215,15 +224,6 @@ proxy-groups:
       - 🇺🇸 美国中转
       - 🇹🇼 台湾中转
       - 🇪🇺 欧洲中转
-
-  # 全局中转自动选择（排除家宽/住宅与落地副本，从全部中转节点中自动选最快）
-  - name: ♻️ 自动选择
-    type: url-test
-    url: http://www.gstatic.com/generate_204
-    interval: 300
-    tolerance: 50
-    include-all-proxies: true
-    exclude-filter: '(?i)(家宽|住宅|^🔗 落地\|)'
 
   # 国家/地区纯中转分组（排除家宽/住宅与落地副本，同地区内自动测速选最快）
   - name: 🇭🇰 香港中转
