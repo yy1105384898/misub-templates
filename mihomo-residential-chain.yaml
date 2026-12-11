@@ -342,7 +342,7 @@ rules:
   - GEOIP,private,DIRECT,no-resolve
 
   #1.1 自定义
-  - DOMAIN-KEYWORD,.yangyangnj.,DIRECT
+  - DOMAIN-KEYWORD,yangyangnj,DIRECT
   
   # 1.5 常用直连工具与 PT 站点（直连防 PT 代理风控与流量消耗）
   - DOMAIN,2fa.run,DIRECT
