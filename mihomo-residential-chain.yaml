@@ -75,15 +75,15 @@ proxy-groups:
     filter: '(?i)(家宽|住宅)'
     exclude-filter: '^🔗 落地\|'
 
-  # 工作与常用分流策略组（海外组将自动选择/节点选择置于 DIRECT/REJECT 之前，避免默认直连）
+  # 工作与常用分流策略组（海外组统一以 ♻️ 自动选择 / 🚀 节点选择 / DIRECT / REJECT 开头，紧跟推荐节点）
   - name: 🤖 AI 服务
     type: select
     proxies:
-      - 🔗 前置中转-家宽落地
       - ♻️ 自动选择
       - 🚀 节点选择
       - DIRECT
       - REJECT
+      - 🔗 前置中转-家宽落地
       - 🏠 直连家宽
       - 🇺🇸 美国中转
       - 🇯🇵 日本中转
@@ -94,11 +94,11 @@ proxy-groups:
   - name: 🔍 Google 服务
     type: select
     proxies:
-      - 🔗 前置中转-家宽落地
       - ♻️ 自动选择
       - 🚀 节点选择
       - DIRECT
       - REJECT
+      - 🔗 前置中转-家宽落地
       - 🏠 直连家宽
       - 🇭🇰 香港中转
       - 🇯🇵 日本中转
@@ -110,11 +110,11 @@ proxy-groups:
   - name: 📹 油管视频
     type: select
     proxies:
-      - 🇸🇬 新加坡中转
       - ♻️ 自动选择
       - 🚀 节点选择
       - DIRECT
       - REJECT
+      - 🇸🇬 新加坡中转
       - 🇭🇰 香港中转
       - 🇯🇵 日本中转
       - 🇺🇸 美国中转
@@ -126,11 +126,11 @@ proxy-groups:
   - name: 🐱 代码开发
     type: select
     proxies:
-      - 🇯🇵 日本中转
       - ♻️ 自动选择
       - 🚀 节点选择
       - DIRECT
       - REJECT
+      - 🇯🇵 日本中转
       - 🇭🇰 香港中转
       - 🇸🇬 新加坡中转
       - 🇺🇸 美国中转
@@ -172,11 +172,11 @@ proxy-groups:
   - name: 📲 电报消息
     type: select
     proxies:
-      - 🇭🇰 香港中转
       - ♻️ 自动选择
       - 🚀 节点选择
       - DIRECT
       - REJECT
+      - 🇭🇰 香港中转
       - 🇸🇬 新加坡中转
       - 🇯🇵 日本中转
       - 🇺🇸 美国中转
