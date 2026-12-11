@@ -1,0 +1,154 @@
+# MiSub 链式代理模板（Mihomo / Clash Meta）
+# 流量路径：本机 -> 🚀 中转节点（不含家宽/住宅）-> 🏠 家宽落地（仅家宽/住宅）-> 目标站点
+#
+# 使用方法：
+# 1. 在 MiSub 订阅组里同时勾选“中转节点/机场”与“家宽/住宅落地节点”
+# 2. 订阅组规则模板选择“自定义规则模板 URL”，填入本文件的 .yaml Raw 链接
+# 3. 客户端需使用 Mihomo / Clash Meta 内核（若未生成 dialer-proxy，在订阅链接后加 &meta=true）
+
+mixed-port: 7890
+mode: rule
+log-level: info
+unified-delay: true
+tcp-concurrent: true
+geodata-mode: true
+
+geox-url:
+  geoip: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geoip.dat
+  geosite: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geosite.dat
+  mmdb: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/country.mmdb
+  asn: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/GeoLite2-ASN.mmdb
+
+sniffer:
+  enable: true
+  parse-pure-ip: true
+  force-dns-mapping: true
+  sniff:
+    HTTP:
+      ports: [80, 8080-8880]
+      override-destination: true
+    TLS:
+      ports: [443, 8443]
+    QUIC:
+      ports: [443, 8443]
+
+proxy-groups:
+  # 总入口：默认走“🏠 家宽落地”（自动经由中转节点拨号）
+  - name: 🚀 节点选择
+    type: select
+    proxies:
+      - 🏠 家宽落地
+      - 🚀 中转节点
+      - DIRECT
+
+  # 1. 中转节点组：自动排除名称含“家宽 / 住宅”的节点及落地副本（防环路）
+  - name: 🚀 中转节点
+    type: select
+    include-all-proxies: true
+    exclude-filter: '(?i)(家宽|住宅|^🔗 落地\|)'
+
+  # 2. 落地节点组：仅保留名称含“家宽 / 住宅”且已绑定中转的链式落地副本
+  - name: 🏠 家宽落地
+    type: select
+    include-all-proxies: true
+    filter: '(?i)^🔗 落地\|.*(家宽|住宅)'
+
+  # 常用分流策略组
+  - name: 🤖 AI 服务
+    type: select
+    proxies:
+      - 🏠 家宽落地
+      - 🚀 中转节点
+
+  - name: 📲 电报消息
+    type: select
+    proxies:
+      - 🚀 节点选择
+      - 🚀 中转节点
+      - 🏠 家宽落地
+      - DIRECT
+
+  - name: 🎬 流媒体
+    type: select
+    proxies:
+      - 🏠 家宽落地
+      - 🚀 节点选择
+      - 🚀 中转节点
+      - DIRECT
+
+  - name: 🎯 全球直连
+    type: select
+    proxies:
+      - DIRECT
+      - 🚀 节点选择
+
+  - name: 🐟 漏网之鱼
+    type: select
+    proxies:
+      - 🚀 节点选择
+      - 🚀 中转节点
+      - 🏠 家宽落地
+      - DIRECT
+
+  # 以下三个为 MiSub 链式代理与安全 DNS 的桥接组（客户端自动隐藏，勿删）
+  - name: 🔗 链式前置
+    type: select
+    hidden: true
+    proxies:
+      - 🚀 中转节点
+
+  - name: 🔗 链式全量落地
+    type: select
+    hidden: true
+    proxies: []
+
+  - name: 🌐 DNS 出口
+    type: select
+    hidden: true
+    proxies:
+      - 🚀 中转节点
+      - DIRECT
+
+# MiSub 专用链式代理声明（下发给客户端前会自动移除，并为副本注入 dialer-proxy）
+x-misub-chain-proxy:
+  entry-group: 🔗 链式前置
+  landing-group: 🔗 链式全量落地
+  clone-prefix: '🔗 落地|'
+
+rules:
+  # 局域网与私有地址直连
+  - GEOSITE,private,DIRECT
+  - GEOIP,private,DIRECT,no-resolve
+
+  # AI 服务（默认走家宽/住宅链式落地）
+  - DOMAIN-SUFFIX,openai.com,🤖 AI 服务
+  - DOMAIN-SUFFIX,chatgpt.com,🤖 AI 服务
+  - DOMAIN-SUFFIX,oaistatic.com,🤖 AI 服务
+  - DOMAIN-SUFFIX,oaiusercontent.com,🤖 AI 服务
+  - DOMAIN-SUFFIX,anthropic.com,🤖 AI 服务
+  - DOMAIN-SUFFIX,claude.ai,🤖 AI 服务
+  - DOMAIN-SUFFIX,claude.com,🤖 AI 服务
+  - DOMAIN-SUFFIX,claudeusercontent.com,🤖 AI 服务
+  - DOMAIN-SUFFIX,gemini.google.com,🤖 AI 服务
+  - DOMAIN-SUFFIX,aistudio.google.com,🤖 AI 服务
+  - DOMAIN-SUFFIX,generativelanguage.googleapis.com,🤖 AI 服务
+  - DOMAIN-SUFFIX,x.ai,🤖 AI 服务
+  - DOMAIN-SUFFIX,grok.com,🤖 AI 服务
+  - DOMAIN-SUFFIX,perplexity.ai,🤖 AI 服务
+  - DOMAIN-SUFFIX,copilot.microsoft.com,🤖 AI 服务
+  - DOMAIN-SUFFIX,api.githubcopilot.com,🤖 AI 服务
+
+  # Telegram 与流媒体
+  - GEOSITE,telegram,📲 电报消息
+  - GEOIP,telegram,📲 电报消息,no-resolve
+  - GEOSITE,youtube,🎬 流媒体
+  - GEOSITE,netflix,🎬 流媒体
+  - GEOSITE,disney,🎬 流媒体
+  - GEOSITE,tiktok,🎬 流媒体
+
+  # 国内直连
+  - GEOSITE,cn,🎯 全球直连
+  - GEOIP,cn,🎯 全球直连,no-resolve
+
+  # 兜底规则
+  - MATCH,🐟 漏网之鱼
