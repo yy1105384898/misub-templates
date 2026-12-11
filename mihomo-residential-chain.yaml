@@ -31,13 +31,13 @@ sniffer:
       ports: [443, 8443]
 
 proxy-groups:
-  # 总入口：第 1 位默认前置中转-家宽落地，紧跟 DIRECT / REJECT 方便一键切换
+  # 总入口：第一行 DIRECT / REJECT / 前置中转-家宽落地，下面接直连家宽与地区中转
   - name: 🚀 节点选择
     type: select
     proxies:
-      - 🔗 前置中转-家宽落地
       - DIRECT
       - REJECT
+      - 🔗 前置中转-家宽落地
       - 🏠 直连家宽
       - 🇭🇰 香港中转
       - 🇯🇵 日本中转
@@ -65,28 +65,28 @@ proxy-groups:
     filter: '(?i)(家宽|住宅)'
     exclude-filter: '^🔗 落地\|'
 
-  # 工作与常用分流策略组（每组均可独立指定家宽或任意国家/地区中转）
+  # 工作与常用分流策略组（第一行统一为 DIRECT / REJECT / 🚀 节点选择）
   - name: 🤖 AI 服务
     type: select
     proxies:
-      - 🔗 前置中转-家宽落地
       - DIRECT
       - REJECT
+      - 🚀 节点选择
+      - 🔗 前置中转-家宽落地
       - 🏠 直连家宽
       - 🇺🇸 美国中转
       - 🇯🇵 日本中转
       - 🇸🇬 新加坡中转
       - 🇹🇼 台湾中转
       - 🇪🇺 欧洲中转
-      - 🚀 节点选择
 
   - name: 🔍 Google 服务
     type: select
     proxies:
-      - 🔗 前置中转-家宽落地
       - DIRECT
       - REJECT
       - 🚀 节点选择
+      - 🔗 前置中转-家宽落地
       - 🏠 直连家宽
       - 🇭🇰 香港中转
       - 🇯🇵 日本中转
@@ -98,9 +98,10 @@ proxy-groups:
   - name: 📹 油管视频
     type: select
     proxies:
-      - 🇸🇬 新加坡中转
       - DIRECT
       - REJECT
+      - 🚀 节点选择
+      - 🇸🇬 新加坡中转
       - 🇭🇰 香港中转
       - 🇯🇵 日本中转
       - 🇺🇸 美国中转
@@ -108,14 +109,14 @@ proxy-groups:
       - 🇪🇺 欧洲中转
       - 🔗 前置中转-家宽落地
       - 🏠 直连家宽
-      - 🚀 节点选择
 
   - name: 🐱 代码开发
     type: select
     proxies:
-      - 🇯🇵 日本中转
       - DIRECT
       - REJECT
+      - 🚀 节点选择
+      - 🇯🇵 日本中转
       - 🇭🇰 香港中转
       - 🇸🇬 新加坡中转
       - 🇺🇸 美国中转
@@ -123,13 +124,13 @@ proxy-groups:
       - 🇪🇺 欧洲中转
       - 🔗 前置中转-家宽落地
       - 🏠 直连家宽
-      - 🚀 节点选择
 
   - name: Ⓜ️ 微软服务
     type: select
     proxies:
       - DIRECT
       - REJECT
+      - 🚀 节点选择
       - 🇭🇰 香港中转
       - 🇯🇵 日本中转
       - 🇸🇬 新加坡中转
@@ -137,13 +138,13 @@ proxy-groups:
       - 🇹🇼 台湾中转
       - 🇪🇺 欧洲中转
       - 🔗 前置中转-家宽落地
-      - 🚀 节点选择
 
   - name: 🍎 苹果服务
     type: select
     proxies:
       - DIRECT
       - REJECT
+      - 🚀 节点选择
       - 🇺🇸 美国中转
       - 🔗 前置中转-家宽落地
       - 🇭🇰 香港中转
@@ -151,21 +152,20 @@ proxy-groups:
       - 🇸🇬 新加坡中转
       - 🇹🇼 台湾中转
       - 🇪🇺 欧洲中转
-      - 🚀 节点选择
 
   - name: 📲 电报消息
     type: select
     proxies:
-      - 🇭🇰 香港中转
       - DIRECT
       - REJECT
+      - 🚀 节点选择
+      - 🇭🇰 香港中转
       - 🇸🇬 新加坡中转
       - 🇯🇵 日本中转
       - 🇺🇸 美国中转
       - 🇹🇼 台湾中转
       - 🇪🇺 欧洲中转
       - 🔗 前置中转-家宽落地
-      - 🚀 节点选择
 
   - name: 🇨🇳 国内直连
     type: select
@@ -179,9 +179,9 @@ proxy-groups:
   - name: 🐟 漏网之鱼
     type: select
     proxies:
-      - 🚀 节点选择
       - DIRECT
       - REJECT
+      - 🚀 节点选择
       - 🔗 前置中转-家宽落地
       - 🏠 直连家宽
       - 🇭🇰 香港中转
