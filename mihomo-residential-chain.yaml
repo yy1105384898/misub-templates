@@ -1,8 +1,8 @@
 # MiSub 链式代理模板（Mihomo / Clash Meta · 工作与 AI 精简版）
-# 三模式出口 + 地区中转分流：
+# 出口模式：
 # 1. 🔗 链式家宽：本机 -> 🔗 前置中转（不含家宽/住宅）-> 落地家宽/住宅 -> 目标站点
 # 2. 🏠 直连家宽：本机 -> 家宽/住宅（不经过中转）
-# 3. 🚀 仅走中转 / 各地区中转组：本机 -> 指定地区中转（不经过家宽/住宅）
+# 3. 地区中转组：本机 -> 指定国家/地区中转（香港/日本/新加坡/美国/台湾/欧洲，不含家宽/住宅）
 
 mixed-port: 7890
 mode: rule
@@ -31,13 +31,12 @@ sniffer:
       ports: [443, 8443]
 
 proxy-groups:
-  # 总入口：一键在「链式家宽 / 直连家宽 / 仅走中转 / 地区中转 / 直连」间切换
+  # 总入口：一键在「链式家宽 / 直连家宽 / 地区中转 / 直连」间切换
   - name: 🚀 节点选择
     type: select
     proxies:
       - 🔗 链式家宽
       - 🏠 直连家宽
-      - 🚀 仅走中转
       - 🇭🇰 香港中转
       - 🇯🇵 日本中转
       - 🇸🇬 新加坡中转
@@ -65,19 +64,12 @@ proxy-groups:
     filter: '(?i)(家宽|住宅)'
     exclude-filter: '^🔗 落地\|'
 
-  # 4. 仅走中转（不含家宽/住宅的全部普通中转节点）
-  - name: 🚀 仅走中转
-    type: select
-    include-all-proxies: true
-    exclude-filter: '(?i)(家宽|住宅|^🔗 落地\|)'
-
-  # 工作与常用分流策略组（每组均可独立选链式家宽、直连家宽或任意地区中转）
+  # 工作与常用分流策略组（每组均可独立指定家宽或任意国家/地区中转）
   - name: 🤖 AI 服务
     type: select
     proxies:
       - 🔗 链式家宽
       - 🏠 直连家宽
-      - 🚀 仅走中转
       - 🇺🇸 美国中转
       - 🇯🇵 日本中转
       - 🇸🇬 新加坡中转
@@ -90,7 +82,6 @@ proxy-groups:
     proxies:
       - 🔗 链式家宽
       - 🚀 节点选择
-      - 🚀 仅走中转
       - 🏠 直连家宽
       - 🇭🇰 香港中转
       - 🇯🇵 日本中转
@@ -102,7 +93,6 @@ proxy-groups:
   - name: 📹 油管视频
     type: select
     proxies:
-      - 🚀 仅走中转
       - 🇸🇬 新加坡中转
       - 🇭🇰 香港中转
       - 🇯🇵 日本中转
@@ -116,7 +106,6 @@ proxy-groups:
   - name: 🐱 代码开发
     type: select
     proxies:
-      - 🚀 仅走中转
       - 🇯🇵 日本中转
       - 🇭🇰 香港中转
       - 🇸🇬 新加坡中转
@@ -131,9 +120,8 @@ proxy-groups:
   - name: Ⓜ️ 微软服务
     type: select
     proxies:
-      - 🚀 仅走中转
-      - DIRECT
       - 🇭🇰 香港中转
+      - DIRECT
       - 🇯🇵 日本中转
       - 🇸🇬 新加坡中转
       - 🇺🇸 美国中转
@@ -142,10 +130,22 @@ proxy-groups:
       - 🔗 链式家宽
       - 🚀 节点选择
 
+  - name: 🍎 苹果服务
+    type: select
+    proxies:
+      - DIRECT
+      - 🇺🇸 美国中转
+      - 🔗 链式家宽
+      - 🇭🇰 香港中转
+      - 🇯🇵 日本中转
+      - 🇸🇬 新加坡中转
+      - 🇹🇼 台湾中转
+      - 🇪🇺 欧洲中转
+      - 🚀 节点选择
+
   - name: 📲 电报消息
     type: select
     proxies:
-      - 🚀 仅走中转
       - 🇭🇰 香港中转
       - 🇸🇬 新加坡中转
       - 🇯🇵 日本中转
@@ -161,13 +161,13 @@ proxy-groups:
     proxies:
       - DIRECT
       - 🚀 节点选择
-      - 🚀 仅走中转
+      - 🇭🇰 香港中转
+      - 🇯🇵 日本中转
 
   - name: 🐟 漏网之鱼
     type: select
     proxies:
       - 🚀 节点选择
-      - 🚀 仅走中转
       - 🔗 链式家宽
       - 🏠 直连家宽
       - 🇭🇰 香港中转
@@ -183,7 +183,6 @@ proxy-groups:
     type: select
     proxies:
       - 🔗 链式家宽
-      - 🚀 仅走中转
       - 🏠 直连家宽
       - 🇭🇰 香港中转
       - 🇯🇵 日本中转
@@ -192,7 +191,7 @@ proxy-groups:
       - 🇹🇼 台湾中转
       - 🇪🇺 欧洲中转
 
-  # 地区纯中转分组（均排除家宽/住宅与落地副本，手动选择该地区节点）
+  # 国家/地区纯中转分组（均排除家宽/住宅与落地副本，手动选节点）
   - name: 🇭🇰 香港中转
     type: select
     include-all-proxies: true
@@ -248,9 +247,26 @@ x-misub-chain-proxy:
   clone-prefix: '🔗 落地|'
 
 rules:
-  # 1. 局域网与私有地址直连
+  # 1. 本地回环与局域网直连
+  - DOMAIN,localhost,DIRECT
+  - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR6,::1/128,DIRECT,no-resolve
   - GEOSITE,private,DIRECT
   - GEOIP,private,DIRECT,no-resolve
+
+  # 1.5 常用直连工具与 PT 站点（直连防 PT 代理风控与流量消耗）
+  - DOMAIN,2fa.run,DIRECT
+  - DOMAIN-SUFFIX,zhicloud.cc,DIRECT
+  - DOMAIN-SUFFIX,off.cc,DIRECT
+  - DOMAIN-SUFFIX,agsvpt.cn,DIRECT
+  - DOMAIN-SUFFIX,dubhe.site,DIRECT
+  - DOMAIN-SUFFIX,hdfans.org,DIRECT
+  - DOMAIN-SUFFIX,hhhanclub.net,DIRECT
+  - DOMAIN-SUFFIX,longpt.org,DIRECT
+  - DOMAIN-SUFFIX,m-team.cc,DIRECT
+  - DOMAIN-SUFFIX,novahd.top,DIRECT
+  - DOMAIN-SUFFIX,t-baozi.cc,DIRECT
+  - DOMAIN-SUFFIX,xingyungept.org,DIRECT
 
   # 2. AI 服务（排在 Google / GitHub / 微软之前，防止被抢占）
   - DOMAIN-SUFFIX,openai.com,🤖 AI 服务
@@ -281,7 +297,7 @@ rules:
   - DOMAIN-SUFFIX,copilot.microsoft.com,🤖 AI 服务
   - DOMAIN-SUFFIX,api.githubcopilot.com,🤖 AI 服务
 
-  # 3. 油管视频（排在 Google 服务之前，默认走中转省家宽流量）
+  # 3. 油管视频（排在 Google 服务之前，默认走新加坡中转省家宽流量）
   - GEOSITE,youtube,📹 油管视频
   - DOMAIN-SUFFIX,googlevideo.com,📹 油管视频
   - DOMAIN-SUFFIX,ytimg.com,📹 油管视频
@@ -307,14 +323,17 @@ rules:
   - GEOSITE,microsoft,Ⓜ️ 微软服务
   - GEOSITE,onedrive,Ⓜ️ 微软服务
 
-  # 7. Telegram
+  # 7. Apple 服务（国区 CDN 优先直连，其余由 🍎 苹果服务独立控制）
+  - GEOSITE,apple-cn,🇨🇳 国内直连
+  - GEOSITE,apple,🍎 苹果服务
+
+  # 8. Telegram
   - GEOSITE,telegram,📲 电报消息
   - GEOIP,telegram,📲 电报消息,no-resolve
 
-  # 8. 国内直连（含 Apple 国内 CDN）
-  - GEOSITE,apple-cn,🇨🇳 国内直连
+  # 9. 国内直连
   - GEOSITE,cn,🇨🇳 国内直连
   - GEOIP,cn,🇨🇳 国内直连,no-resolve
 
-  # 9. 兜底规则
+  # 10. 兜底规则
   - MATCH,🐟 漏网之鱼
