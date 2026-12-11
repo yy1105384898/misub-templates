@@ -12,14 +12,14 @@
 
 ### 出口分组
 
-- **`🔗 链式家宽`**（本机 → `🔗 前置中转` → 家宽/住宅落地）：适合直连慢的家宽/静态住宅节点，由中转提速。
+- **`🔗 中转-落地`**（本机 → `🔗 前置中转` → 家宽/住宅落地）：适合直连慢的家宽/静态住宅节点，由中转提速。
 - **`🏠 直连家宽`**（本机 → 家宽/住宅落地，**不经过中转**）：适合本身直连就快的家宽节点。
 - **国家/地区纯中转组**（均自动排除家宽/住宅与落地副本，`url-test` 同地区内自动测速选最快）：`🇭🇰 香港中转`、`🇯🇵 日本中转`、`🇸🇬 新加坡中转`、`🇺🇸 美国中转`、`🇹🇼 台湾中转`、`🇪🇺 欧洲中转`。
 
 ### 分流策略组一览
 
-- **`🤖 AI 服务`**（默认 `🔗 链式家宽`）：OpenAI / Claude / Gemini / Antigravity（反重力）/ Grok / Perplexity / Cursor / Copilot
-- **`🔍 Google 服务`**（默认 `🔗 链式家宽`）：Google 搜索 / Gmail / Drive / Cloud
+- **`🤖 AI 服务`**（默认 `🔗 中转-落地`）：OpenAI / Claude / Gemini / Antigravity（反重力）/ Grok / Perplexity / Cursor / Copilot
+- **`🔍 Google 服务`**（默认 `🔗 中转-落地`）：Google 搜索 / Gmail / Drive / Cloud
 - **`📹 油管视频`**（默认 `🇸🇬 新加坡中转`）：YouTube
 - **`🐱 代码开发`**（默认 `🇯🇵 日本中转`）：GitHub / Docker / Cloudflare / Vercel / npm / PyPI / StackOverflow
 - **`Ⓜ️ 微软服务`**（默认 `🇭🇰 香港中转`）：Microsoft / OneDrive（可切 `DIRECT`）
@@ -27,4 +27,4 @@
 - **`📲 电报消息`**（默认 `🇭🇰 香港中转`）：Telegram
 - **`🇨🇳 国内直连`**（默认 `DIRECT`）：国内域名/IP 及 Apple 国内 CDN
 - **`🐟 漏网之鱼`**（默认 `🚀 节点选择`）：其他所有海外站点
-- **`🌐 DNS 出口`**（默认 `🔗 链式家宽`，仅国外分组，不含 `DIRECT`）：专供国外 DoH 解析。
+- **`🌐 DNS 出口`**（默认 `🔗 中转-落地`，仅国外分组，不含 `DIRECT`）：专供国外 DoH 解析。
