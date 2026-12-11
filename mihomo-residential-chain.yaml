@@ -1,10 +1,8 @@
 # MiSub 链式代理模板（Mihomo / Clash Meta）
-# 流量路径：本机 -> 🚀 中转节点（不含家宽/住宅）-> 🏠 家宽落地（仅家宽/住宅）-> 目标站点
-#
-# 使用方法：
-# 1. 在 MiSub 订阅组里同时勾选“中转节点/机场”与“家宽/住宅落地节点”
-# 2. 订阅组规则模板选择“自定义规则模板 URL”，填入本文件的 .yaml Raw 链接
-# 3. 客户端需使用 Mihomo / Clash Meta 内核（若未生成 dialer-proxy，在订阅链接后加 &meta=true）
+# 支持三模式自由切换与分流混用：
+# 1. 🔗 链式家宽：本机 -> 🔗 前置中转（不含家宽/住宅）-> 落地家宽/住宅 -> 目标站点
+# 2. 🏠 直连家宽：本机 -> 家宽/住宅（不经过中转，适合直连本身较快的家宽）
+# 3. 🚀 仅走中转：本机 -> 中转节点（不经过家宽/住宅，适合日常高速上网）
 
 mixed-port: 7890
 mode: rule
@@ -33,47 +31,65 @@ sniffer:
       ports: [443, 8443]
 
 proxy-groups:
-  # 总入口：默认走“🏠 家宽落地”（自动经由中转节点拨号）
+  # 总入口：一键在「链式家宽 / 直连家宽 / 仅走中转 / 直连」之间切换
   - name: 🚀 节点选择
     type: select
     proxies:
-      - 🏠 家宽落地
-      - 🚀 中转节点
+      - 🔗 链式家宽
+      - 🏠 直连家宽
+      - 🚀 仅走中转
       - DIRECT
 
-  # 1. 中转节点组：自动排除名称含“家宽 / 住宅”的节点及落地副本（防环路）
-  - name: 🚀 中转节点
+  # 1. 前置中转（专供「🔗 链式家宽」作中转跳板；排除家宽/住宅与落地副本防环路）
+  - name: 🔗 前置中转
     type: select
     include-all-proxies: true
     exclude-filter: '(?i)(家宽|住宅|^🔗 落地\|)'
 
-  # 2. 落地节点组：仅保留名称含“家宽 / 住宅”且已绑定中转的链式落地副本
-  - name: 🏠 家宽落地
+  # 2. 链式家宽（仅含名称带「家宽 / 住宅」的落地副本，全部自动经「🔗 前置中转」转发）
+  - name: 🔗 链式家宽
     type: select
     include-all-proxies: true
     filter: '(?i)^🔗 落地\|.*(家宽|住宅)'
 
-  # 常用分流策略组
+  # 3. 直连家宽（仅含名称带「家宽 / 住宅」的原始节点，不经过中转）
+  - name: 🏠 直连家宽
+    type: select
+    include-all-proxies: true
+    filter: '(?i)(家宽|住宅)'
+    exclude-filter: '^🔗 落地\|'
+
+  # 4. 仅走中转（不含家宽/住宅的普通节点，不经过家宽/住宅落地）
+  - name: 🚀 仅走中转
+    type: select
+    include-all-proxies: true
+    exclude-filter: '(?i)(家宽|住宅|^🔗 落地\|)'
+
+  # 常用分流策略组（每组均可独立选 链式家宽 / 直连家宽 / 仅走中转）
   - name: 🤖 AI 服务
     type: select
     proxies:
-      - 🏠 家宽落地
-      - 🚀 中转节点
+      - 🔗 链式家宽
+      - 🏠 直连家宽
+      - 🚀 仅走中转
+      - 🚀 节点选择
 
   - name: 📲 电报消息
     type: select
     proxies:
+      - 🚀 仅走中转
       - 🚀 节点选择
-      - 🚀 中转节点
-      - 🏠 家宽落地
+      - 🔗 链式家宽
+      - 🏠 直连家宽
       - DIRECT
 
   - name: 🎬 流媒体
     type: select
     proxies:
-      - 🏠 家宽落地
+      - 🔗 链式家宽
+      - 🏠 直连家宽
+      - 🚀 仅走中转
       - 🚀 节点选择
-      - 🚀 中转节点
       - DIRECT
 
   - name: 🎯 全球直连
@@ -86,8 +102,9 @@ proxy-groups:
     type: select
     proxies:
       - 🚀 节点选择
-      - 🚀 中转节点
-      - 🏠 家宽落地
+      - 🚀 仅走中转
+      - 🔗 链式家宽
+      - 🏠 直连家宽
       - DIRECT
 
   # 以下三个为 MiSub 链式代理与安全 DNS 的桥接组（客户端自动隐藏，勿删）
@@ -95,7 +112,7 @@ proxy-groups:
     type: select
     hidden: true
     proxies:
-      - 🚀 中转节点
+      - 🔗 前置中转
 
   - name: 🔗 链式全量落地
     type: select
@@ -106,7 +123,7 @@ proxy-groups:
     type: select
     hidden: true
     proxies:
-      - 🚀 中转节点
+      - 🚀 仅走中转
       - DIRECT
 
 # MiSub 专用链式代理声明（下发给客户端前会自动移除，并为副本注入 dialer-proxy）
@@ -120,7 +137,7 @@ rules:
   - GEOSITE,private,DIRECT
   - GEOIP,private,DIRECT,no-resolve
 
-  # AI 服务（默认走家宽/住宅链式落地）
+  # AI 服务（默认走链式家宽，可按需切为直连家宽或仅走中转）
   - DOMAIN-SUFFIX,openai.com,🤖 AI 服务
   - DOMAIN-SUFFIX,chatgpt.com,🤖 AI 服务
   - DOMAIN-SUFFIX,oaistatic.com,🤖 AI 服务
