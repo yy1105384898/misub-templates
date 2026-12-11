@@ -191,39 +191,57 @@ proxy-groups:
       - 🇹🇼 台湾中转
       - 🇪🇺 欧洲中转
 
-  # 国家/地区纯中转分组（均排除家宽/住宅与落地副本，手动选节点）
+  # 国家/地区纯中转分组（排除家宽/住宅与落地副本，同地区内自动测速选最快）
   - name: 🇭🇰 香港中转
-    type: select
+    type: url-test
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
     include-all-proxies: true
     filter: '(?i)(🇭🇰|香港|Hong\s*Kong|\bHK\b|\bHKG\b)'
     exclude-filter: '(?i)(家宽|住宅|^🔗 落地\|)'
 
   - name: 🇯🇵 日本中转
-    type: select
+    type: url-test
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
     include-all-proxies: true
     filter: '(?i)(🇯🇵|日本|Japan|Tokyo|Osaka|软银|\bJP\b|\bTYO\b|\bNRT\b|\bKIX\b)'
     exclude-filter: '(?i)(家宽|住宅|^🔗 落地\|)'
 
   - name: 🇸🇬 新加坡中转
-    type: select
+    type: url-test
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
     include-all-proxies: true
     filter: '(?i)(🇸🇬|狮城|新加坡|Singapore|光帆|\bSG\b|\bSGP\b)'
     exclude-filter: '(?i)(家宽|住宅|^🔗 落地\|)'
 
   - name: 🇺🇸 美国中转
-    type: select
+    type: url-test
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
     include-all-proxies: true
     filter: '(?i)(🇺🇸|美国|United\s*States|洛杉矶|硅谷|西雅图|圣何塞|纽约|波特蘭|紐華克|ShanDun|宗凯|\bUS\b|\bUSA\b)'
     exclude-filter: '(?i)(家宽|住宅|^🔗 落地\|)'
 
   - name: 🇹🇼 台湾中转
-    type: select
+    type: url-test
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
     include-all-proxies: true
     filter: '(?i)(🇹🇼|台湾|台灣|Taiwan|Taipei|\bTW\b|\bTPE\b)'
     exclude-filter: '(?i)(家宽|住宅|^🔗 落地\|)'
 
   - name: 🇪🇺 欧洲中转
-    type: select
+    type: url-test
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
     include-all-proxies: true
     filter: '(?i)(🇬🇧|🇩🇪|🇫🇷|🇳🇱|🇫🇮|🇪🇸|🇮🇹|英国|德国|法国|荷兰|芬兰|西班牙|意大利|Germany|United\s*Kingdom|France|Europe|\bUK\b|\bDE\b)'
     exclude-filter: '(?i)(家宽|住宅|^🔗 落地\|)'
