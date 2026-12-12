@@ -40,9 +40,11 @@ proxy-groups:
     include-all-proxies: true
     exclude-filter: '(?i)(家宽|住宅|^🔗 落地\|)'
 
-  # 总入口：优先自动选择 / 前置中转-家宽落地，其后 DIRECT / REJECT
+  # 总入口：优先自动选择 / 前置中转-家宽落地，其后 DIRECT / REJECT、各地区组与全部单节点（排除落地副本防重复）
   - name: 🚀 节点选择
     type: select
+    include-all-proxies: true
+    exclude-filter: '^🔗 落地\|'
     proxies:
       - ♻️ 自动选择
       - 🔗 前置中转-家宽落地
