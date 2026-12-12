@@ -40,7 +40,7 @@ proxy-groups:
     include-all-proxies: true
     exclude-filter: '(?i)(家宽|住宅|^🔗 落地\|)'
 
-  # 总入口：优先自动选择 / 前置中转-家宽落地，其后 DIRECT / REJECT、各地区组与全部单节点（排除落地副本防重复）
+  # 总入口：优先自动选择 / 前置中转-家宽落地 / 直连家宽 / DIRECT / REJECT，其后紧跟全部单节点（排除落地副本防重复）
   - name: 🚀 节点选择
     type: select
     include-all-proxies: true
@@ -51,14 +51,6 @@ proxy-groups:
       - DIRECT
       - REJECT
       - 🏠 直连家宽
-      - 🇭🇰 香港中转
-      - 🇯🇵 日本中转
-      - 🇸🇬 新加坡中转
-      - 🇺🇸 美国中转
-      - 🇹🇼 台湾中转
-      - 🇰🇷 韩国中转
-      - 🇪🇺 欧洲中转
-      - 🌍 其他地区
 
   # 1. 前置中转（专供「🔗 前置中转-家宽落地」作中转跳板；排除家宽/住宅与落地副本防环路）
   - name: 🔗 前置中转
